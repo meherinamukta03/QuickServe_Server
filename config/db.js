@@ -20,3 +20,11 @@ export async function connectToDatabase() {
 export function getDatabase() {
   return database;
 }
+
+export function getServicesCollection() {
+  if (!database) {
+    throw new Error('Database is not connected.');
+  }
+
+  return database.collection('services');
+}
