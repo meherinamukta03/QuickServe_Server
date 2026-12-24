@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import servicesRoutes from './routes/servicesRoutes.js';
+import providerApplicationsRoutes from './routes/providerApplicationsRoutes.js';
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get('/api', (req, res) => {
 });
 
 app.use('/api/services', servicesRoutes);
+app.use('/api/provider-applications', providerApplicationsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

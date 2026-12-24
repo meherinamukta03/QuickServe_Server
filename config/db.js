@@ -14,6 +14,15 @@ export async function connectToDatabase() {
   await client.connect();
   database = client.db(databaseName);
 
+  try {
+    await database.collection('providerApplications').createIndex(
+      { email: 1 },
+      { unique: true, partialFilterExpression: { status: 'pending' } }
+    );
+  } catch (error) {
+    console.warn('Could not create provider applications index:', error.message);
+  }
+
   return database;
 }
 
@@ -27,4 +36,12 @@ export function getServicesCollection() {
   }
 
   return database.collection('services');
+}
+
+export function getProviderApplicationsCollection() {
+  if (!database) {
+    throw new Error('Database is not connected.');
+  }
+
+  return database.collection('providerApplications');
 }
